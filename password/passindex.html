@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Password Generator & Saver</title>
+    <style>
+        /* CSS Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eaeaea;
+        }
+
+        header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        header .subtitle {
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        header .student-note {
+            background-color: #e8f4fc;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #3498db;
+            margin-top: 5px;
+        }
+
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .generator-section, .saver-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 22px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        h3 {
+            color: #34495e;
+            margin: 15px 0 10px;
+            font-size: 18px;
+        }
+
+        .password-display {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        #password-output {
+            flex: 1;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px 0 0 5px;
+            background-color: #f8f9fa;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+
+        .icon-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            padding: 0 20px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+
+        .icon-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .option-row {
+            margin-bottom: 20px;
+            background-color: #f0f7ff;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .option-row label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        #length-slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #ddd;
+            outline: none;
+        }
+
+        .options {
+            margin-bottom: 25px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            background-color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: 1px solid #eaeaea;
+        }
+
+        .option input {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .option label {
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .action-btn {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            margin-bottom: 15px;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .action-btn:hover {
+            background-color: #27ae60;
+        }
+
+        .save-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px dashed #ddd;
+        }
+
+        .save-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        #website-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        .no-data-msg {
+            text-align: center;
+            padding: 30px 20px;
+            color: #95a5a6;
+            background-color: #fcfcfc;
+            border-radius: 5px;
+            border: 1px dashed #ddd;
+        }
+
+        .no-data-msg i {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #bdc3c7;
+        }
+
+        .passwords-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .password-item {
+            background-color: white;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .password-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .website-name {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 17px;
+        }
+
+        .delete-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background-color 0.3s;
+        }
+
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .password-value {
+            font-family: 'Courier New', monospace;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 3px;
+            margin-bottom: 10px;
+            word-break: break-all;
+            letter-spacing: 1px;
+            border: 1px dashed #ddd;
+        }
+
+        .password-date {
+            font-size: 12px;
+            color: #7f8c8d;
+            text-align: right;
+        }
+
+        .clear-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px dashed #ddd;
+            text-align: center;
+        }
+
+        .clear-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            transition: background-color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .clear-btn:hover {
+            background-color: #c0392b;
+        }
+
+        footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 2px solid #eaeaea;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        footer p:first-child {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                flex-direction: column;
+            }
+            
+            .generator-section, .saver-section {
+                min-width: 100%;
+            }
+            
+            .save-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header section with project title -->
+        <header>
+            <h1><i class="fas fa-key"></i> Password Generator & Saver</h1>
+            <p class="subtitle">A simple tool to create and store secure passwords</p>
+            <p class="student-note">College Internship Project - Web Development</p>
+        </header>
+
+        <!-- Main content with two sections -->
+        <main>
+            <!-- Password Generator Section -->
+            <section class="generator-section">
+                <h2><i class="fas fa-cogs"></i> Generate Password</h2>
+                
+                <!-- Password display area -->
+                <div class="password-display">
+                    <input type="text" id="password-output" readonly placeholder="Your password will appear here">
+                    <button id="copy-btn" class="icon-btn" title="Copy password">
+                        <i class="far fa-copy"></i>
+                    </button>
+                </div>
+                
+                <!-- Password length slider -->
+                <div class="option-row">
+                    <label for="length-slider">Password Length: <span id="length-value">12</span></label>
+                    <input type="range" id="length-slider" min="6" max="30" value="12">
+                </div>
+                
+                <!-- Character type options -->
+                <div class="options">
+                    <div class="option">
+                        <input type="checkbox" id="uppercase" checked>
+                        <label for="uppercase">Uppercase Letters (A-Z)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" id="lowercase" checked>
+                        <label for="lowercase">Lowercase Letters (a-z)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" id="numbers" checked>
+                        <label for="numbers">Numbers (0-9)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" id="special-chars" checked>
+                        <label for="special-chars">Special Characters (!@#$%)</label>
+                    </div>
+                </div>
+                
+                <!-- Generate button -->
+                <button id="generate-btn" class="action-btn">
+                    <i class="fas fa-bolt"></i> Generate Password
+                </button>
+                
+                <!-- Save password section -->
+                <div class="save-section">
+                    <h3><i class="fas fa-save"></i> Save Password</h3>
+                    <div class="save-form">
+                        <input type="text" id="website-input" placeholder="Website/App name">
+                        <button id="save-btn" class="action-btn">
+                            <i class="fas fa-download"></i> Save Password
+                        </button>
+                    </div>
+                    <p class="note">Note: Passwords are saved locally in your browser</p>
+                </div>
+            </section>
+
+            <!-- Password Saver Section -->
+            <section class="saver-section">
+                <h2><i class="fas fa-lock"></i> Saved Passwords</h2>
+                
+                <!-- Message when no passwords are saved -->
+                <div id="no-passwords-msg" class="no-data-msg">
+                    <i class="fas fa-inbox"></i>
+                    <p>No passwords saved yet. Generate and save your first password!</p>
+                </div>
+                
+                <!-- List for saved passwords -->
+                <div id="saved-passwords-list" class="passwords-list">
+                    <!-- Saved passwords will appear here dynamically -->
+                </div>
+                
+                <!-- Clear all button -->
+                <div class="clear-section">
+                    <button id="clear-all-btn" class="clear-btn">
+                        <i class="fas fa-trash-alt"></i> Clear All Passwords
+                    </button>
+                    <p class="note">Clearing will remove all saved passwords permanently</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer with project info -->
+        <footer>
+            <p>Internship Project - Password Generator & Saver</p>
+            <p>Uses localStorage to save passwords securely on your device</p>
+        </footer>
+    </div>
+
+    <script>
+        // JavaScript Code
+        // Get all the HTML elements we need to work with
+        const passwordOutput = document.getElementById('password-output');
+        const lengthSlider = document.getElementById('length-slider');
+        const lengthValue = document.getElementById('length-value');
+        const uppercaseCheckbox = document.getElementById('uppercase');
+        const lowercaseCheckbox = document.getElementById('lowercase');
+        const numbersCheckbox = document.getElementById('numbers');
+        const specialCharsCheckbox = document.getElementById('special-chars');
+        const generateBtn = document.getElementById('generate-btn');
+        const copyBtn = document.getElementById('copy-btn');
+        const websiteInput = document.getElementById('website-input');
+        const saveBtn = document.getElementById('save-btn');
+        const savedPasswordsList = document.getElementById('saved-passwords-list');
+        const noPasswordsMsg = document.getElementById('no-passwords-msg');
+        const clearAllBtn = document.getElementById('clear-all-btn');
+
+        // Character sets for password generation
+        const uppercaseChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const lowercaseChars = 'abcdefghijklmnopqrstuvwxyz';
+        const numberChars = '0123456789';
+        const specialChars = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+
+        // Update password length display when slider changes
+        lengthSlider.addEventListener('input', function() {
+            // Update the displayed value next to the slider
+            lengthValue.textContent = this.value;
+        });
+
+        // Function to generate a random password
+        function generatePassword() {
+            // Get the selected password length
+            const length = parseInt(lengthSlider.value);
+            
+            // Create an empty string to hold all possible characters
+            let charPool = '';
+            
+            // Add character sets to the pool based on checked options
+            if (uppercaseCheckbox.checked) {
+                charPool += uppercaseChars;
+            }
+            if (lowercaseCheckbox.checked) {
+                charPool += lowercaseChars;
+            }
+            if (numbersCheckbox.checked) {
+                charPool += numberChars;
+            }
+            if (specialCharsCheckbox.checked) {
+                charPool += specialChars;
+            }
+            
+            // Check if at least one character type is selected
+            if (charPool === '') {
+                alert('Please select at least one character type for your password!');
+                return '';
+            }
+            
+            // Generate the password by picking random characters from the pool
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                // Pick a random character from the pool
+                const randomIndex = Math.floor(Math.random() * charPool.length);
+                password += charPool[randomIndex];
+            }
+            
+            return password;
+        }
+
+        // Generate password when button is clicked
+        generateBtn.addEventListener('click', function() {
+            // Call the generatePassword function
+            const newPassword = generatePassword();
+            
+            // Display the generated password in the output field
+            passwordOutput.value = newPassword;
+        });
+
+        // Copy password to clipboard
+        copyBtn.addEventListener('click', function() {
+            // Check if there's a password to copy
+            if (!passwordOutput.value) {
+                alert('Please generate a password first!');
+                return;
+            }
+            
+            // Copy the password to clipboard
+            navigator.clipboard.writeText(passwordOutput.value)
+                .then(() => {
+                    // Change button text temporarily to show success
+                    const originalHTML = copyBtn.innerHTML;
+                    copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                    copyBtn.style.backgroundColor = '#2ecc71';
+                    
+                    // Change back after 1.5 seconds
+                    setTimeout(() => {
+                        copyBtn.innerHTML = originalHTML;
+                        copyBtn.style.backgroundColor = '#3498db';
+                    }, 1500);
+                })
+                .catch(err => {
+                    console.error('Failed to copy: ', err);
+                    alert('Failed to copy password. You can manually select and copy it.');
+                });
+        });
+
+        // Function to save password to localStorage
+        function savePassword() {
+            // Get the website name and password
+            const website = websiteInput.value.trim();
+            const password = passwordOutput.value;
+            
+            // Validate inputs
+            if (!website) {
+                alert('Please enter a website or app name!');
+                return;
+            }
+            
+            if (!password) {
+                alert('Please generate a password first!');
+                return;
+            }
+            
+            // Get existing passwords from localStorage or create empty array
+            let savedPasswords = JSON.parse(localStorage.getItem('passwords')) || [];
+            
+            // Create a new password object with website, password, and date
+            const newPasswordItem = {
+                website: website,
+                password: password,
+                date: new Date().toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            };
+            
+            // Add the new password to the array
+            savedPasswords.push(newPasswordItem);
+            
+            // Save back to localStorage
+            localStorage.setItem('passwords', JSON.stringify(savedPasswords));
+            
+            // Clear the website input
+            websiteInput.value = '';
+            
+            // Show a success message
+            alert(`Password for "${website}" saved successfully!`);
+            
+            // Update the displayed list of passwords
+            displaySavedPasswords();
+        }
+
+        // Function to display saved passwords
+        function displaySavedPasswords() {
+            // Get saved passwords from localStorage
+            const savedPasswords = JSON.parse(localStorage.getItem('passwords')) || [];
+            
+            // Check if there are any saved passwords
+            if (savedPasswords.length === 0) {
+                // Show the "no passwords" message
+                noPasswordsMsg.style.display = 'block';
+                savedPasswordsList.innerHTML = '';
+                return;
+            }
+            
+            // Hide the "no passwords" message
+            noPasswordsMsg.style.display = 'none';
+            
+            // Clear the current list
+            savedPasswordsList.innerHTML = '';
+            
+            // Loop through saved passwords and create HTML for each
+            savedPasswords.forEach((item, index) => {
+                // Create a div for each password item
+                const passwordItem = document.createElement('div');
+                passwordItem.className = 'password-item';
+                
+                // Create HTML for the password item
+                passwordItem.innerHTML = `
+                    <div class="password-item-header">
+                        <span class="website-name">${item.website}</span>
+                        <button class="delete-btn" data-index="${index}">
+                            <i class="fas fa-trash-alt"></i> Delete
+                        </button>
+                    </div>
+                    <div class="password-value">${item.password}</div>
+                    <div class="password-date">Saved on: ${item.date}</div>
+                `;
+                
+                // Add the password item to the list
+                savedPasswordsList.appendChild(passwordItem);
+            });
+            
+            // Add event listeners to all delete buttons
+            const deleteButtons = document.querySelectorAll('.delete-btn');
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Get the index from the data-index attribute
+                    const index = parseInt(this.getAttribute('data-index'));
+                    deletePassword(index);
+                });
+            });
+        }
+
+        // Function to delete a password
+        function deletePassword(index) {
+            // Confirm before deleting
+            if (!confirm('Are you sure you want to delete this password?')) {
+                return;
+            }
+            
+            // Get saved passwords from localStorage
+            let savedPasswords = JSON.parse(localStorage.getItem('passwords')) || [];
+            
+            // Remove the password at the specified index
+            savedPasswords.splice(index, 1);
+            
+            // Save back to localStorage
+            localStorage.setItem('passwords', JSON.stringify(savedPasswords));
+            
+            // Update the displayed list
+            displaySavedPasswords();
+        }
+
+        // Function to clear all passwords
+        function clearAllPasswords() {
+            // Confirm before clearing all
+            if (!confirm('Are you sure you want to delete ALL saved passwords? This cannot be undone.')) {
+                return;
+            }
+            
+            // Clear all passwords from localStorage
+            localStorage.removeItem('passwords');
+            
+            // Update the displayed list
+            displaySavedPasswords();
+            
+            // Show a message
+            alert('All passwords have been deleted.');
+        }
+
+        // Event listener for save button
+        saveBtn.addEventListener('click', savePassword);
+
+        // Event listener for clear all button
+        clearAllBtn.addEventListener('click', clearAllPasswords);
+
+        // Allow pressing Enter in website input to save
+        websiteInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                savePassword();
+            }
+        });
+
+        // Initialize the app when page loads
+        function initApp() {
+            // Display any saved passwords
+            displaySavedPasswords();
+            
+            // Generate an initial password
+            const initialPassword = generatePassword();
+            passwordOutput.value = initialPassword;
+        }
+
+        // Start the app when page is fully loaded
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
